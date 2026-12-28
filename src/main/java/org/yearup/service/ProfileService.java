@@ -13,9 +13,35 @@ public class ProfileService
     {
         this.profileRepository = profileRepository;
     }
+    public Profile getByUserId(int userId)
+    {
+        return profileRepository.findById(userId).orElse(null);
+    }
+
 
     public Profile create(Profile profile)
     {
         return profileRepository.save(profile);
     }
+
+    public Profile update(int userId, Profile changes)
+    {
+        Profile existing = getByUserId(userId);
+
+        if (existing == null) {
+            return null;
+        }
+
+        existing.setFirstName(changes.getFirstName());
+        existing.setLastName(changes.getLastName());
+        existing.setPhone(changes.getPhone());
+        existing.setEmail(changes.getEmail());
+        existing.setAddress(changes.getAddress());
+        existing.setCity(changes.getCity());
+        existing.setState(changes.getState());
+        existing.setZip(changes.getZip());
+
+        return profileRepository.save(existing);
+    }
+
 }
